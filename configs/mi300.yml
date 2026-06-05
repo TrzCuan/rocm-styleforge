@@ -1,0 +1,39 @@
+# ROCm StyleForge — MI300X Configuration
+# Optimized for AMD Instinct MI300X (CDNA 3, 192GB HBM3)
+
+device:
+  target: "cuda"
+  gpu_id: 0
+  arch: "gfx942"
+
+model:
+  encoder: "vgg19"
+  encoder_weights: "pretrained"
+  decoder: "lightweight_resnet"
+  decoder_channels: [256, 128, 64, 32]
+  style_dim: 512
+
+pipeline:
+  input_resolution: [1920, 1080]
+  output_resolution: [1920, 1080]
+  fps_target: 60
+  mixed_precision: "fp16"
+  default_style: "van_gogh"
+  style_dir: "./models/styles/"
+  max_concurrent_styles: 8
+  temporal_smoothing: true
+  optical_flow_weight: 0.85
+
+mi300x:
+  preload_all_styles: true
+  use_mfma: true
+  pin_memory: true
+  num_streams: 4
+  hip_kernels:
+    adain_kernel_variant: "v3_optimized"
+    grid_sample_warp_size: 64
+
+virtual_camera:
+  backend: "v4l2loopback"
+  device: "/dev/video10"
+  pixel_format: "YUYV"

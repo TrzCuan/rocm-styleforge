@@ -1,0 +1,22 @@
+# ROCm StyleForge — Docker image for MI300X
+FROM rocm/pytorch:rocm6.1_ubuntu22.04_py3.10_pytorch_2.3.0
+
+LABEL maintainer="Indie Developer <dev@styleforge.ai>"
+LABEL description="Real-time neural style transfer for AMD Instinct MI300X"
+
+RUN apt-get update && apt-get install -y \
+    libopencv-dev \
+    v4l-utils \
+    v4l2loopback-dkms \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /tmp/
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+RUN pip install pyvirtualcam
+
+WORKDIR /app
+COPY . .
+RUN pip install -e .
+
+CMD ["python", "scripts/run_demo.py", "--style", "van_gogh"]

@@ -1,0 +1,24 @@
+# Core
+torch>=2.3.0+rocm6.1
+torchvision>=0.18.0+rocm6.1
+
+# ROCm-specific
+amdsmi>=24.4.0
+MIGraphX>=2.9
+
+# Image processing
+opencv-python>=4.9.0
+pillow>=10.3.0
+numpy>=1.26.0
+
+# Video / streaming
+pyvirtualcam>=0.10.0
+
+# CLI & config
+hydra-core>=1.3.0
+tqdm>=4.66.0
+rich>=13.7.0
+
+# Dev
+pre-commit>=3.7.0
+pytest>=8.2.0
